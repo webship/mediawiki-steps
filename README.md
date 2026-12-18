@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/mediawiki-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/mediawiki-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/mediawiki-steps) · [GitHub](https://github.com/webship/mediawiki-steps) · [Issues](https://github.com/webship/mediawiki-steps/issues) · [Releases](https://github.com/webship/mediawiki-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/mediawiki-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing wikis that run on MediaWiki, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -259,8 +263,12 @@ in a few places, named in the hints).
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/mediawiki-steps
+npm install --save-dev webship-js @webship-js/mediawiki-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-mediawiki`](https://webship.co/docs/webship-workspace/1.0.x/plugins/mediawiki) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-mediawiki#install).
 
 ## How the steps find things and wait
 
@@ -297,6 +305,18 @@ npm install --save-dev @webship-js/mediawiki-steps
   run the scenario again, instead of blaming the scenario.
 - **Failures say what was found.** `The page has no section "History". Its
   sections: "Overview", "Editing", …` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of MediaWiki (the build makes them with its own tools).
+
+| User | Role in MediaWiki | What they can do |
+| --- | --- | --- |
+| `administrator` | sysop, bureaucrat | Protects, deletes, blocks, grants rights |
+| `editor` | autoconfirmed | Edits semi-protected pages, moves, uploads |
+| `reader` | user (no group) | A new account: refused semi-protected pages |
+
+Roles as MediaWiki documents them: https://www.mediawiki.org/wiki/Manual:User_rights
 
 ## Accounts
 
